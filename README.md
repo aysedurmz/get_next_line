@@ -17,6 +17,10 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c
 ```
 *(You can modify the `BUFFER_SIZE` value as needed in compilation, but it defaults to `42` within the header file if not defined).*
 
+## Resources
+- [42 Subject PDF Instructions]
+- Usage of AI: AI was utilized as a brainstorming, analyzing and code generation tool regarding best coding practices, Norminette alignment, and leak prevention. It helped organize the `malloc` failure edge cases and draft the overall README layout while strictly enforcing learning outcomes (such as static variables utilization).
+
 ### Usage Example
 If you want to use the function, simply include the header in your `.c` files:
 
@@ -59,7 +63,3 @@ The chosen algorithm heavily depends on a static string, referred to as `left_st
    It extracts whatever remains in `left_str` *after* the `\n` character, assigns it into a newly allocated space, and frees the old `left_str`. The updated buffer is persisted via the `static` declaration in the main function to be utilized in the subsequent invocation.
 
 Memory cleanup is robustly implemented to ensure that unneeded character sequences and dynamically allocated temporal blocks evaluate to `NULL` to avoid potential memory leaks upon unexpected read interruptions.
-
-## Resources
-- [42 Subject PDF Instructions]
-- Usage of AI: AI was utilized as a brainstorming, analyzing and code generation tool regarding best coding practices, Norminette alignment, and leak prevention. It helped organize the `malloc` failure edge cases and draft the overall README layout while strictly enforcing learning outcomes (such as static variables utilization).

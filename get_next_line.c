@@ -52,7 +52,7 @@ char	*ft_new_left_str(char *left_str)
 		free(left_str);
 		return (NULL);
 	}
-	str = (char *)malloc(sizeof(char) * (ft_strlen(left_str) - i + 1));
+	str = (char *)malloc(sizeof(char) * (ft_strlen(left_str) - i));
 	if (!str)
 		return (NULL);
 	i++;
@@ -97,7 +97,7 @@ char	*get_next_line(int fd)
 	char		*line;
 	static char	*left_str;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || BUFFER_SIZE > 2147483646)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	left_str = ft_read_to_left_str(fd, left_str);
 	if (!left_str)
