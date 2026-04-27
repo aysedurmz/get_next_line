@@ -54,7 +54,10 @@ char	*ft_new_left_str(char *left_str)
 	}
 	str = (char *)malloc(sizeof(char) * (ft_strlen(left_str) - i));
 	if (!str)
+	{
+		free(left_str);
 		return (NULL);
+	}
 	i++;
 	j = 0;
 	while (left_str[i])
@@ -87,9 +90,10 @@ char	*ft_read_to_left_str(int fd, char *left_str)
 		}
 		buff[rd_bytes] = '\0';
 		left_str = ft_strjoin(left_str, buff);
+		if (!left_str)
+			return (free(buff), NULL);
 	}
-	free(buff);
-	return (left_str);
+	return (free(buff), left_str);
 }
 
 char	*get_next_line(int fd)
